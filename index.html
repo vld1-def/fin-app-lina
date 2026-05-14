@@ -186,13 +186,13 @@ select option {
             <!-- SCREEN 1: OVERVIEW -->
             <section id="home" class="screen active">
                 <div class="flex gap-2 mb-6">
-                    <div id="card-Vlad" onclick="filterHomeUser('Влад')" class="glass-card flex-1 p-5 text-center transition-all border-b-4 border-transparent">
+                    <div id="card-Vlad" onclick="filterHomeUser('Вася')" class="glass-card flex-1 p-5 text-center transition-all border-b-4 border-transparent">
                         <p id="curVlad" class="text-2xl font-bold text-blue-400">₴0</p>
-                        <p class="text-[9px] opacity-40 uppercase tracking-widest font-bold">Влад</p>
+                        <p class="text-[9px] opacity-40 uppercase tracking-widest font-bold">Вася</p>
                     </div>
-                    <div id="card-Tania" onclick="filterHomeUser('Таня')" class="glass-card flex-1 p-5 text-center transition-all border-b-4 border-transparent">
+                    <div id="card-Tania" onclick="filterHomeUser('Ліна')" class="glass-card flex-1 p-5 text-center transition-all border-b-4 border-transparent">
                         <p id="curTania" class="text-2xl font-bold text-pink-400">₴0</p>
-                        <p class="text-[9px] opacity-40 uppercase tracking-widest font-bold">Таня</p>
+                        <p class="text-[9px] opacity-40 uppercase tracking-widest font-bold">Ліна</p>
                     </div>
                 </div>
 
@@ -217,8 +217,8 @@ select option {
             <section id="add" class="screen">
                 <div class="glass-card p-6 space-y-6">
                     <div class="flex bg-white/5 p-1 rounded-2xl border border-white/10">
-                        <button onclick="setUser('Влад', this)" class="user-btn active">ВЛАД</button>
-                        <button onclick="setUser('Таня', this)" class="user-btn">ТАНЯ</button>
+                        <button onclick="setUser('Вася', this)" class="user-btn active">Вася</button>
+                        <button onclick="setUser('Ліна', this)" class="user-btn">Ліна</button>
                     </div>
 
                     <input type="number" id="amount" inputmode="decimal" placeholder="0" class="w-full bg-transparent text-center outline-none py-4 text-white text-8xl font-thin tracking-tighter">
@@ -342,7 +342,7 @@ select option {
         const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
        let s = { 
-    u: 'Влад', c: '', sc: '', m: '💳 Карта', d: [], cats: [], subs: [], 
+    u: 'Вася', c: '', sc: '', m: '💳 Карта', d: [], cats: [], subs: [], 
     mF: '', uniqueMonths: [], 
     uF_home: 'All', // Фільтр юзера на головній
     uF_hist: 'All', // Фільтр юзера в історії
@@ -435,8 +435,8 @@ select option {
     s.uF_home = (s.uF_home === user) ? 'All' : user;
     
     // Візуальна індикація активності
-    document.getElementById('card-Vlad').style.borderColor = (s.uF_home === 'Влад') ? '#6366f1' : 'transparent';
-    document.getElementById('card-Tania').style.borderColor = (s.uF_home === 'Таня') ? '#ec4899' : 'transparent';
+    document.getElementById('card-Vlad').style.borderColor = (s.uF_home === 'Вася') ? '#6366f1' : 'transparent';
+    document.getElementById('card-Tania').style.borderColor = (s.uF_home === 'Ліна') ? '#ec4899' : 'transparent';
     
     renderOverview(); // Перемальовуємо категорії
 }
@@ -449,7 +449,7 @@ function renderOverview() {
 
     // Рахуємо загальні суми (завжди показуємо повні суми в картках зверху)
     let totalVlad = 0, totalTania = 0;
-    monthData.forEach(i => { if (i.u === 'Влад') totalVlad += i.a; else totalTania += i.a; });
+    monthData.forEach(i => { if (i.u === 'Вася') totalVlad += i.a; else totalTania += i.a; });
     document.getElementById('curVlad').innerText = '₴' + totalVlad.toLocaleString();
     document.getElementById('curTania').innerText = '₴' + totalTania.toLocaleString();
 
@@ -609,7 +609,7 @@ function renderOverview() {
     const cSelect = document.getElementById('histCatF');
     
     if (uSelect && uSelect.options.length === 0) {
-        uSelect.innerHTML = `<option value="All">Всі юзери</option><option value="Влад">Влад</option><option value="Таня">Таня</option>`;
+        uSelect.innerHTML = `<option value="All">Всі юзери</option><option value="Вася">Вася</option><option value="Ліна">Ліна</option>`;
     }
     
     if (cSelect) {
@@ -627,7 +627,7 @@ function renderOverview() {
 
     const hList = document.getElementById('hList');
     hList.innerHTML = filtered.length ? filtered.map(i => `
-        <div class="glass-card p-4 border-l-4 ${i.u === 'Влад' ? 'border-blue-500' : 'border-pink-500'}">
+        <div class="glass-card p-4 border-l-4 ${i.u === 'Вася' ? 'border-blue-500' : 'border-pink-500'}">
             <div class="flex justify-between items-center">
                 <div>
                     <p class="font-bold text-[13px] text-white">${i.c}${i.sc ? ' › <span class="opacity-50 text-[11px] text-white">'+i.sc+'</span>' : ''}</p>
@@ -662,7 +662,7 @@ function renderAnalytics() {
     
     filteredMonthData.forEach(i => {
         catSums[i.c] = (catSums[i.c] || 0) + i.a;
-        if(i.u === 'Влад') vlad += i.a; else tania += i.a;
+        if(i.u === 'Вася') vlad += i.a; else tania += i.a;
     });
 
     // 4. Doughnut Chart (Розподіл за категоріями)
@@ -687,13 +687,13 @@ function renderAnalytics() {
         }
     });
 
-    // 5. Bar Chart (Влад vs Таня)
+    // 5. Bar Chart (Вася vs Ліна)
     const ctxBar = document.getElementById('barChart').getContext('2d');
     if(charts.bar) charts.bar.destroy();
     charts.bar = new Chart(ctxBar, {
         type: 'bar',
         data: {
-            labels: ['Влад', 'Таня'],
+            labels: ['Вася', 'Ліна'],
             datasets: [{
                 data: [vlad, tania],
                 backgroundColor: ['#3b82f6', '#ec4899'],
@@ -756,13 +756,13 @@ function renderDailyChart(data) {
 
     sortedData.forEach(i => {
         const day = i.d.split(',')[0]; // Беремо "DD.MM"
-        if (!days[day]) days[day] = { Влад: 0, Таня: 0 };
+        if (!days[day]) days[day] = { Вася: 0, Ліна: 0 };
         days[day][i.u] += i.a;
     });
 
     const labels = Object.keys(days);
-    const vladData = labels.map(l => days[l].Влад);
-    const taniaData = labels.map(l => days[l].Таня);
+    const vladData = labels.map(l => days[l].Вася);
+    const taniaData = labels.map(l => days[l].Ліна);
 
     const ctx = document.getElementById('dailyChart').getContext('2d');
     if(!charts) charts = {}; // Захист якщо об'єкт charts не ініціалізовано
@@ -773,8 +773,8 @@ function renderDailyChart(data) {
         data: {
             labels,
             datasets: [
-                { label: 'Влад', data: vladData, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', fill: true, tension: 0.4, pointRadius: 3 },
-                { label: 'Таня', data: taniaData, borderColor: '#ec4899', backgroundColor: 'rgba(236, 72, 153, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }
+                { label: 'Вася', data: vladData, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', fill: true, tension: 0.4, pointRadius: 3 },
+                { label: 'Ліна', data: taniaData, borderColor: '#ec4899', backgroundColor: 'rgba(236, 72, 153, 0.1)', fill: true, tension: 0.4, pointRadius: 3 }
             ]
         },
         options: { 
